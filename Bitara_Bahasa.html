@@ -86,10 +86,24 @@ body #toast{background:var(--sea);border:2px solid var(--sun);border-radius:18px
 body #modal>div{border:3px solid var(--edge);border-radius:28px}
 .confetti{position:fixed;width:10px;height:10px;top:-10px;z-index:9999;pointer-events:none;border-radius:3px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body class="antialiased pb-14 selection:bg-amber-200 selection:text-slate-900">
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  </style>
+  <script type="module">
+  import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  import{getFirestore,doc,getDoc}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+  const firebaseConfig={apiKey:"AIzaSyAKkAfDwes8Kt-DPL-aEY6zrphVU-RZL2o",authDomain:"latihan-interaktif-tingkatan-1.firebaseapp.com",projectId:"latihan-interaktif-tingkatan-1",appId:"1:765837133429:web:06ccdb98f7066701ce1a3c"};
+  const PORTAL="https://leykaeducation.github.io/portal-pembeli/";
+  const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+  const out=()=>location.replace(PORTAL);
+  onAuthStateChanged(auth,async u=>{
+    if(!u)return out();
+    try{await getDoc(doc(db,"config","links"));document.documentElement.style.visibility="visible"}
+    catch(e){out()}
+  });
+  </script>
+  </head>
+  <body class="antialiased pb-14 selection:bg-amber-200 selection:text-slate-900">
 
 <!-- TOP NAVIGATION & GAMIFICATION HUD -->
 <header class="topbar relative sm:sticky top-0 z-40">
