@@ -11,8 +11,17 @@
 :root{--ink:#26264f;--card:#fff;--line:#e3dcff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f1eeff;--card:#2b2a5c;--line:#4b4a8a}}
 *{box-sizing:inherit}
-html{min-height:100%;background:linear-gradient(160deg,#1c35c9,#5b2fd6,#2f8cf5,#7a3df0);background-size:300% 300%;animation:bg 20s ease infinite}
-@media (prefers-color-scheme:dark){html{background:linear-gradient(160deg,#101a6e,#3a1f9a,#1b4fb0,#4a23a8);background-size:300% 300%}}
+html{
+  min-height:100%;
+  background:url("./kembara-tingkatan-1.png") center 24px / 260px auto no-repeat, linear-gradient(160deg,#1c35c9,#5b2fd6,#2f8cf5,#7a3df0);
+  background-attachment:fixed;
+}
+@media (prefers-color-scheme:dark){
+  html{
+    background:url("./kembara-tingkatan-1.png") center 24px / 260px auto no-repeat, linear-gradient(160deg,#101a6e,#3a1f9a,#1b4fb0,#4c1d95);
+    background-attachment:fixed;
+  }
+}
 @keyframes bg{50%{background-position:100% 100%}}
 body{margin:0;font-family:"Trebuchet MS","Comic Sans MS",system-ui,sans-serif;color:var(--ink);display:flex;justify-content:center}
 #fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
